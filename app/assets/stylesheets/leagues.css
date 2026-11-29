@@ -131,7 +131,8 @@
 .lgTableCard-count {
   font-size: 12px;
   font-weight: bold;
-  background: rgba(255, 255, 255, 0.18);
+  color: var(--ptfg-navy);
+  background: #fff;
   border-radius: 999px;
   padding: 3px 12px;
 }
