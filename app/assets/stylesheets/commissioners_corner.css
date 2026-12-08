@@ -193,7 +193,6 @@
 .ccAlert-lead {
   margin: 0;
   font-size: 17px;
-  font-weight: bold;
   line-height: 1.4;
 }
 
@@ -325,8 +324,10 @@
   color: var(--cc-item-accent);
 }
 
-/* A red variant of the shaded note, for the one warning that must not be missed. */
+/* A red variant of the shaded note, for the one warning that must not be missed. It stacks instead of putting the icon
+   in its own column, so the text starts under the icon. */
 .ccNote--red {
+  display: block;
   margin: 12px 0 0 0;
   background: #fdeceb;
   border-left-color: var(--ptfg-red);
@@ -337,7 +338,15 @@
   color: var(--ptfg-red);
 }
 
+.ccNote-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .ccPath--onRed {
+  display: flex;
+  width: fit-content;
   margin-top: 8px;
   background: #fff;
   color: var(--ptfg-red);
