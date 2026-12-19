@@ -36,7 +36,7 @@
 
 <%# The same search box, sort dropdown and table as the Leagues page, plus last season's numbers. %>
 <div data-controller="league-filter">
-  <div class="lgToolbar">
+  <div class="lgToolbar lgToolbar--wide">
     <% if @leagues.any? %>
       <div class="lgSearch" data-league-filter-target="search" hidden>
         <i class="bi bi-search lgSearch-icon" aria-hidden="true"></i>
@@ -54,7 +54,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-8 ptfgPageWidth">
+    <div class="col-md-8 lgOpenWidth">
       <div class="lgTableCard lgTableCard--green">
         <div class="lgTableCard-head">
           <span class="lgTableCard-title"><%= CurrentSeason.year %> Open Leagues</span>
@@ -87,7 +87,7 @@
                   <tr class="<%= "lgRowAlt" if index.even? %>" data-league-filter-target="row"
                       data-search="<%= [ league.name, league.league_id, league.league_format ].join(" ").downcase %>">
                     <td class="text-end"><%= index + 1 %></td>
-                    <td>
+                    <td class="lgTable-name">
                       <% if league_sort_by_id? %>
                         <%= link_to league.league_id, league.url, title: league.name, target: "_blank", rel: "noopener" %>
                       <% else %>

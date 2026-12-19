@@ -142,7 +142,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  max-width: 700px;
+  max-width: 820px;
   margin: 0 0 18px 0;
   padding: 12px 16px;
   background: #eaf4ec;
@@ -217,6 +217,23 @@
 .lgTable thead th.lgTable-group {
   text-align: center;
   border-bottom-width: 1px;
+}
+
+/* Open Leagues has more columns than the Leagues page, so its table (and the toolbar and notes above it) is wider
+   than .ptfgPageWidth. The column's 844px leaves an 820px card inside Bootstrap's padding. */
+.lgOpenWidth {
+  max-width: 844px;
+}
+
+.lgToolbar--wide {
+  max-width: 820px;
+}
+
+/* Keeps each league name on one line where there's room; smaller screens still wrap rather than scroll further. */
+@media (min-width: 1200px) {
+  .lgTable .lgTable-name {
+    white-space: nowrap;
+  }
 }
 
 .lgTable-empty {
