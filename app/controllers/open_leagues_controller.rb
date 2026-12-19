@@ -2,6 +2,6 @@
 class OpenLeaguesController < ApplicationController
   def index
     @order = LeagueDirectory::ORDERS.find { |order| order.to_s == params[:sort] } || :default
-    @leagues = LeagueDirectory.load.accepting_new_players.leagues(@order)
+    @leagues = LeagueDirectory.load.open_to_new_players.leagues(@order)
   end
 end

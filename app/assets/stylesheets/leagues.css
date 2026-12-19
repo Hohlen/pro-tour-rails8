@@ -137,6 +137,42 @@
   padding: 3px 12px;
 }
 
+/* The highlighted notes above the Open Leagues table. */
+.lgNote {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 0 18px 0;
+  padding: 12px 16px;
+  background: #eaf4ec;
+  border: 1px solid #c4dfca;
+  border-left: 5px solid var(--ptfg-green);
+  border-radius: 10px;
+  color: var(--ptfg-heading);
+  line-height: 1.5;
+}
+
+.lgNote:has(+ .lgNote) {
+  margin-bottom: 10px;
+}
+
+.lgNote-icon {
+  color: var(--ptfg-green);
+  font-size: 22px;
+}
+
+.lgNote--red {
+  background: #fdeceb;
+  border-color: #f4c9c6;
+  border-left-color: var(--ptfg-red);
+  color: #7a1410;
+}
+
+.lgNote--red .lgNote-icon {
+  color: var(--ptfg-red);
+}
+
 /* The Open Leagues table's banner is green, to set it apart from the Leagues page's navy one. */
 .lgTableCard--green .lgTableCard-head {
   background: var(--ptfg-green);

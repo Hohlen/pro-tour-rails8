@@ -39,9 +39,11 @@ class LeagueDirectory
     @season = season
   end
 
-  # A directory of only the leagues whose line says they're accepting new players.
-  def accepting_new_players
-    self.class.new(@listings.select(&:accepting_new_players?), season: @season)
+  # A directory of only the leagues to offer people looking for one: those whose line says they're accepting new players,
+  # except any that had a $0 prize pool last season.
+  def open_to_new_players
+    open = @listings.select { |listing| listing.accepting_new_players? && !listing.zero_prize_pool? }
+    self.class.new(open, season: @season)
   end
 
   # The listed leagues in the given order (one of ORDERS); the default is by name.

@@ -5,6 +5,7 @@ class OpenLeaguesTest < ActionDispatch::IntegrationTest
     ALPHA|Zulu Gridiron|2024|2026-01-11|2026-09-20|One And Done|$100|http://alpha.test|true|24|12|$2,400
     BETA|Amen Corner|2020|2026-04-09|2026-09-20|Let It Ride|$50|http://beta.test|TRUE|||
     GAMMA|Closed Club|2019|2026-01-11|2026-09-20|Let It Ride|$0|http://gamma.test|false|10|3|$300
+    EPSILON|No Prize League|2021|2026-01-11|2026-09-20|One And Done|$0|http://epsilon.test|true|8|0|$0
     DELTA|Old Line League|2018|2026-01-11|2026-09-20|One And Done|$75|http://delta.test
   TXT
 
@@ -35,7 +36,24 @@ class OpenLeaguesTest < ActionDispatch::IntegrationTest
     get open_leagues_path
 
     assert_select ".lgTableCard.lgTableCard--green .lgTableCard-head"
-    assert_select ".hmHero-lead", /use the Contact Us link at the bottom of each page/
+    assert_select ".lgNote", 2
+    assert_select ".lgNote", /use the Contact Us link at the bottom of each page/
+    assert_select ".lgNote", /The Prizes tab is only displayed to logged-in users/
+  end
+
+  test "leaves out an accepting league whose prize pool was $0, but not one with no previous season" do
+    get open_leagues_path
+
+    assert_not_includes league_names, "No Prize League"
+    assert_includes league_names, "Amen Corner"
+  end
+
+  test "shows each league's entry fee" do
+    get open_leagues_path
+
+    assert_select ".lgTable thead th", "Entry Fee"
+    assert_equal [ "$50", "$100" ],
+                 css_select("tr[data-league-filter-target=row] td:nth-child(5)").map { |td| td.text.strip }
   end
 
   test "shows last season's numbers, with a dash where there are none" do
@@ -77,7 +95,7 @@ class OpenLeaguesTest < ActionDispatch::IntegrationTest
   test "the Leagues page still lists every league, without the new columns" do
     get leagues_path
 
-    assert_select "tr[data-league-filter-target=row]", 4
+    assert_select "tr[data-league-filter-target=row]", 5
     assert_select ".lgTable thead th", 4
   end
 

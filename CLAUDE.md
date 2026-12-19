@@ -96,7 +96,7 @@ every line is listed (the "Summer" pool included, like any other). A line in the
   the server. A line that doesn't parse (wrong field count, bad date) is skipped and logged instead of raising.
 
 Open Leagues (`/open_leagues`, `OpenLeaguesController`): the leagues whose line says `true` for accepting new players,
-with last season's teams, prizes and prize pool. It reuses the Leagues page's search, sort choices (as `?sort=`) and
+except any whose prize pool last season was $0, with the entry fee and last season's teams, prizes and prize pool. It reuses the Leagues page's search, sort choices (as `?sort=`) and
 styles. It is **deliberately unlisted** -- not in the nav, `sitemap.xml` or `robots.txt`, and marked `noindex` -- so
 don't add links to it. The Leagues page does not show these fields.
 

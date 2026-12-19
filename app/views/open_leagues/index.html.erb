@@ -8,10 +8,20 @@
   <p class="hmHero-lead hmHero-lead--wide">
     Each league is run by its own commissioner. Visit a league's website to learn more about it.
   </p>
-  <p class="hmHero-lead hmHero-lead--wide">
-    To contact a league's commissioner, use the <b>Contact Us</b> link at the bottom of each page on that league's
-    website.
-  </p>
+  <div class="lgNote">
+    <i class="bi bi-envelope lgNote-icon" aria-hidden="true"></i>
+    <div>
+      To contact a league's commissioner, use the <b>Contact Us</b> link at the bottom of each page on that league's
+      website.
+    </div>
+  </div>
+  <div class="lgNote lgNote--red">
+    <i class="bi bi-trophy lgNote-icon" aria-hidden="true"></i>
+    <div>
+      The <b>Prizes</b> tab is only displayed to logged-in users, so you won't be able to see that information on the
+      league site, but a summary is provided in the table below.
+    </div>
+  </div>
   <div class="lgStats">
     <div class="lgStat">
       <span class="lgStat-value"><%= @leagues.length %></span>
@@ -60,6 +70,7 @@
                 <th class="text-nowrap" rowspan="2"><%= league_sort_by_id? ? "League Id" : "League Name" %></th>
                 <th class="text-nowrap" rowspan="2">Start Date</th>
                 <th class="text-nowrap" rowspan="2">Format</th>
+                <th class="text-end text-nowrap" rowspan="2">Entry Fee</th>
                 <th class="text-nowrap lgTable-group" colspan="3">Last Season</th>
               </tr>
               <tr>
@@ -70,7 +81,7 @@
             </thead>
             <tbody>
               <% if @leagues.empty? %>
-                <tr><td colspan="7" class="lgTable-empty">No leagues are accepting new players right now.</td></tr>
+                <tr><td colspan="8" class="lgTable-empty">No leagues are accepting new players right now.</td></tr>
               <% else %>
                 <% @leagues.each_with_index do |league, index| %>
                   <tr class="<%= "lgRowAlt" if index.even? %>" data-league-filter-target="row"
@@ -91,13 +102,14 @@
                       <%= link_to league.league_format, league.rules_url,
                                   title: "Since #{league.since}", target: "_blank", rel: "noopener" %>
                     </td>
+                    <td class="text-end"><%= league.entry_fee.presence || "—" %></td>
                     <td class="text-end"><%= league.prior_season_teams.presence || "—" %></td>
                     <td class="text-end"><%= league.prior_season_prizes.presence || "—" %></td>
                     <td class="text-end"><%= league.prior_season_prize_pool.presence || "—" %></td>
                   </tr>
                 <% end %>
                 <tr hidden data-league-filter-target="noMatch">
-                  <td colspan="7" class="lgTable-empty">No leagues match &ldquo;<span data-league-filter-target="query"></span>&rdquo;.</td>
+                  <td colspan="8" class="lgTable-empty">No leagues match &ldquo;<span data-league-filter-target="query"></span>&rdquo;.</td>
                 </tr>
               <% end %>
             </tbody>

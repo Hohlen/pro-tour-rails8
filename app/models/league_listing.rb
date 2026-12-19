@@ -57,6 +57,11 @@ class LeagueListing
     @accepting_new_players
   end
 
+  # True when last season's prize money was nothing. A league with no previous season has a blank pool, not a zero one.
+  def zero_prize_pool?
+    prior_season_prize_pool.delete("$,").match?(/\A0+(\.0+)?\z/)
+  end
+
   # "02/25/12", the way the Leagues page shows dates.
   def start_date_formatted
     start_date.strftime("%m/%d/%y")
