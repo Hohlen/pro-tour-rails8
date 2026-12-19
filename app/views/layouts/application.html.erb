@@ -4,8 +4,9 @@
     <title><%= page_title_tag %></title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
+    <%# A page that shouldn't show up in search results sets content_for(:robots, "noindex,nofollow"). %>
+    <meta name="robots" content="<%= content_for(:robots) || "index,follow" %>">
+    <meta name="googlebot" content="<%= content_for(:robots) || "index,follow" %>">
     <%# Used by Google Webmaster Tools for site-ownership verification (carried over from legacy). %>
     <meta name="google-site-verification" content="6n6H0F6RednJQN0y7Bj0uLbE622JyY0cuyMGvYT3jmQ">
     <%= csrf_meta_tags %>

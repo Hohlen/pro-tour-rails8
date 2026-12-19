@@ -1,4 +1,4 @@
-# The leagues shown on the Leagues page, loaded from league_listings.txt and sorted one of five ways.
+# The leagues shown on the Leagues and Open Leagues pages, loaded from league_listings.txt and sorted one of five ways.
 # Ported from legacy's LeaguesController (its common_setup and per-action sorts), pulled out of the controller so
 # the rules are testable without a request.
 #
@@ -37,6 +37,11 @@ class LeagueDirectory
   def initialize(listings, season:)
     @listings = listings
     @season = season
+  end
+
+  # A directory of only the leagues whose line says they're accepting new players.
+  def accepting_new_players
+    self.class.new(@listings.select(&:accepting_new_players?), season: @season)
   end
 
   # The listed leagues in the given order (one of ORDERS); the default is by name.

@@ -1,0 +1,110 @@
+<% content_for :title, "Open Leagues" %>
+<% content_for :page_heading, "Open Leagues" %>
+<% content_for :robots, "noindex,nofollow" %>
+
+<div class="hmHero">
+  <span class="hmHero-eyebrow">Join a League</span>
+  <h1 class="hmHero-title">Leagues Accepting New Players</h1>
+  <p class="hmHero-lead hmHero-lead--wide">
+    Each league is run by its own commissioner. Visit a league's website to learn more about it.
+  </p>
+  <p class="hmHero-lead hmHero-lead--wide">
+    To contact a league's commissioner, use the <b>Contact Us</b> link at the bottom of each page on that league's
+    website.
+  </p>
+  <div class="lgStats">
+    <div class="lgStat">
+      <span class="lgStat-value"><%= @leagues.length %></span>
+      <span class="lgStat-label">Open <%= "League".pluralize(@leagues.length) %></span>
+    </div>
+    <div class="lgStat">
+      <span class="lgStat-value"><%= SITE_FOUNDED_YEAR %></span>
+      <span class="lgStat-label">Hosting Since</span>
+    </div>
+  </div>
+</div>
+
+<%# The same search box, sort dropdown and table as the Leagues page, plus last season's numbers. %>
+<div data-controller="league-filter">
+  <div class="lgToolbar">
+    <% if @leagues.any? %>
+      <div class="lgSearch" data-league-filter-target="search" hidden>
+        <i class="bi bi-search lgSearch-icon" aria-hidden="true"></i>
+        <input type="search" class="lgSearch-input" placeholder="Search by league name…" aria-label="Search leagues"
+               autocomplete="off" data-league-filter-target="input"
+               data-action="input->league-filter#filter keydown.esc->league-filter#clear">
+      </div>
+    <% end %>
+
+    <div class="lgSortBar">
+      <label for="sort_by" class="lgSortBar-label">Sort By</label>
+      <%= select_tag "sort_by", options_for_select(open_league_sort_options, open_league_sort_path(@order)),
+                     class: "lgSortSelect", data: { controller: "sort-select", action: "change->sort-select#go" } %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8 ptfgPageWidth">
+      <div class="lgTableCard lgTableCard--green">
+        <div class="lgTableCard-head">
+          <span class="lgTableCard-title"><%= CurrentSeason.year %> Open Leagues</span>
+          <span class="lgTableCard-count" data-league-filter-target="count" aria-live="polite">
+            <%= pluralize(@leagues.length, "league") %>
+          </span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm lgTable">
+            <thead>
+              <tr>
+                <th class="text-end" rowspan="2">#</th>
+                <th class="text-nowrap" rowspan="2"><%= league_sort_by_id? ? "League Id" : "League Name" %></th>
+                <th class="text-nowrap" rowspan="2">Start Date</th>
+                <th class="text-nowrap" rowspan="2">Format</th>
+                <th class="text-nowrap lgTable-group" colspan="3">Last Season</th>
+              </tr>
+              <tr>
+                <th class="text-end">Teams</th>
+                <th class="text-end">Prizes</th>
+                <th class="text-end text-nowrap">Prize Pool</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if @leagues.empty? %>
+                <tr><td colspan="7" class="lgTable-empty">No leagues are accepting new players right now.</td></tr>
+              <% else %>
+                <% @leagues.each_with_index do |league, index| %>
+                  <tr class="<%= "lgRowAlt" if index.even? %>" data-league-filter-target="row"
+                      data-search="<%= [ league.name, league.league_id, league.league_format ].join(" ").downcase %>">
+                    <td class="text-end"><%= index + 1 %></td>
+                    <td>
+                      <% if league_sort_by_id? %>
+                        <%= link_to league.league_id, league.url, title: league.name, target: "_blank", rel: "noopener" %>
+                      <% else %>
+                        <%= link_to league.name, league.url, title: league.league_id, target: "_blank", rel: "noopener" %>
+                      <% end %>
+                    </td>
+                    <td>
+                      <%= link_to league.start_date_formatted, league.schedule_url,
+                                  title: "League Ends #{league.end_date_formatted}", target: "_blank", rel: "noopener" %>
+                    </td>
+                    <td class="text-nowrap">
+                      <%= link_to league.league_format, league.rules_url,
+                                  title: "Since #{league.since}", target: "_blank", rel: "noopener" %>
+                    </td>
+                    <td class="text-end"><%= league.prior_season_teams.presence || "—" %></td>
+                    <td class="text-end"><%= league.prior_season_prizes.presence || "—" %></td>
+                    <td class="text-end"><%= league.prior_season_prize_pool.presence || "—" %></td>
+                  </tr>
+                <% end %>
+                <tr hidden data-league-filter-target="noMatch">
+                  <td colspan="7" class="lgTable-empty">No leagues match &ldquo;<span data-league-filter-target="query"></span>&rdquo;.</td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <%= render "layouts/right_logo" %>
+  </div>
+</div>

@@ -28,6 +28,10 @@ Rails.application.routes.draw do
   get "leagues/by_start_date" => "leagues#by_start_date", as: :leagues_by_start_date
   get "leagues/by_format" => "leagues#by_format", as: :leagues_by_format
 
+  # Leagues accepting new players. Deliberately not linked from anywhere on the site (nor in sitemap.xml or robots.txt):
+  # only people who are given the link see it. The sort order is a query parameter, ?sort=.
+  get "open_leagues" => "open_leagues#index", as: :open_leagues
+
   # Not in the nav: reached from emails to commissioners, from FAQs, or by announcement links.
   get "announcement" => "announcement#index", as: :announcement
   get "commissioners_corner" => "commissioners_corner#index", as: :commissioners_corner

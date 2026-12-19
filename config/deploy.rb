@@ -47,7 +47,7 @@ namespace :deploy do
         file = shared_path.join("league_listings.txt")
         next if test("[ -f #{file} ]")
 
-        error "#{file} does not exist on #{host}. Copy the league listings file there (8 pipe-delimited fields per line), then deploy again."
+        error "#{file} does not exist on #{host}. Copy the league listings file there (pipe-delimited, 12 fields per line), then deploy again."
         exit 1
       end
     end

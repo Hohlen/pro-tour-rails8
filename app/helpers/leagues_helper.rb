@@ -22,6 +22,15 @@ module LeaguesHelper
     SORT_CHOICES.map { |label, order| [ label, league_sort_path(order) ] }
   end
 
+  # The same choices on the Open Leagues page, where the order is a query parameter.
+  def open_league_sort_path(order)
+    order == :default ? open_leagues_path : open_leagues_path(sort: order)
+  end
+
+  def open_league_sort_options
+    SORT_CHOICES.map { |label, order| [ label, open_league_sort_path(order) ] }
+  end
+
   # Under the League ID ordering the name column shows each league's id rather than its name.
   def league_sort_by_id?
     @order == :league_id

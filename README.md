@@ -37,7 +37,7 @@ the server:
 - A copy of `config/master.key` at `/home/ptfghost/apps/protourfantasygolf.com/shared/config/master.key` (the deploy
   stops early with a clear message if it's missing).
 - The league listings file at `/home/ptfghost/apps/protourfantasygolf.com/shared/league_listings.txt`, in the
-  8-field format (the deploy stops early, like for the key, if it isn't there).
+  pipe-delimited format (12 fields per line) (the deploy stops early, like for the key, if it isn't there).
 - Passenger configured for the hostname, as described below.
 
 **Passenger is configured by hand, not through cPanel's Application Manager.** That page (and

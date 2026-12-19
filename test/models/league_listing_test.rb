@@ -48,6 +48,33 @@ class LeagueListingTest < ActiveSupport::TestCase
     assert_equal "http://x.test", listing.url
   end
 
+  test "parses the four fields after the url" do
+    listing = LeagueListing.parse("#{LINE}|true|65|27|$6,000")
+
+    assert listing.accepting_new_players?
+    assert_equal "65", listing.prior_season_teams
+    assert_equal "27", listing.prior_season_prizes
+    assert_equal "$6,000", listing.prior_season_prize_pool
+    assert_equal "http://www.League7.ProTourFantasyGolf.com", listing.url
+  end
+
+  test "a league with no previous season has blank numbers" do
+    listing = LeagueListing.parse("#{LINE}|false|||")
+
+    assert_not listing.accepting_new_players?
+    assert_equal [ "", "", "" ],
+                 [ listing.prior_season_teams, listing.prior_season_prizes, listing.prior_season_prize_pool ]
+  end
+
+  test "a line without the new fields isn't accepting new players" do
+    assert_not LeagueListing.parse(LINE).accepting_new_players?
+  end
+
+  test "returns nil for a line with only some of the new fields" do
+    assert_nil LeagueListing.parse("#{LINE}|true|65|27")
+    assert_nil LeagueListing.parse("#{LINE}|true|65|27|$6,000|extra")
+  end
+
   test "returns nil for lines that aren't a listing" do
     assert_nil LeagueListing.parse("")
     assert_nil LeagueListing.parse("   \n")

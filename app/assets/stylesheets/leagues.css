@@ -137,6 +137,15 @@
   padding: 3px 12px;
 }
 
+/* The Open Leagues table's banner is green, to set it apart from the Leagues page's navy one. */
+.lgTableCard--green .lgTableCard-head {
+  background: var(--ptfg-green);
+}
+
+.lgTableCard--green .lgTableCard-count {
+  color: var(--ptfg-green);
+}
+
 /* Bootstrap 5 paints table cells from --bs-table-* custom properties rather than from the row's background, so
    the stripe and hover colors are set as variables, not as `tr` backgrounds (which the cells would cover). */
 .lgTable {
@@ -166,6 +175,12 @@
 
 .lgTable a:hover {
   text-decoration: underline;
+}
+
+/* The Open Leagues table has a two-row header: "Last Season" spans the three prior-season columns. */
+.lgTable thead th.lgTable-group {
+  text-align: center;
+  border-bottom-width: 1px;
 }
 
 .lgTable-empty {

@@ -67,7 +67,9 @@ file, picks which listings are shown, and sorts them five ways) in `app/models`,
 plus a redirect from `/leagues/index`, which legacy's dropdown sent for "Default"), and `sort_select_controller.js`
 for the dropdown (legacy's inline `onchange`). The page is one blue table headed "<season> Leagues" with a league
 count -- legacy had separate Public and Private tables. Every league is private now, so the file has **no
-public/private flag**: each line is 8 pipe-delimited fields (`LEAGUE ID|Name|since|start|end|format|fee|url`) and
+public/private flag**: each line is 12 pipe-delimited fields (`LEAGUE ID|Name|since|start|end|format|fee|url|accepting
+new players|prior season teams|prior season prizes|prior season prize pool`, written by fantasy-golf-rails8's
+`server_scripts/generate_leagues_list.rb`; a line with only the first eight still parses, as not accepting) and
 every line is listed (the "Summer" pool included, like any other). A line in the old 9-field format, with a leading
 `private|`/`public|`, doesn't parse and is skipped and logged, so the file has to be converted. With the real
 69-league file all five orderings produced the same rows, order, links and tooltips as legacy's Private table.
@@ -92,6 +94,11 @@ every line is listed (the "Summer" pool included, like any other). A line in the
   only on the action served stale rows until someone cleared it whenever the file was edited.
 - Differences from legacy: a missing or unreadable file shows an empty table and logs a warning; legacy printed to stdout, and on a read error called `exit`, killing
   the server. A line that doesn't parse (wrong field count, bad date) is skipped and logged instead of raising.
+
+Open Leagues (`/open_leagues`, `OpenLeaguesController`): the leagues whose line says `true` for accepting new players,
+with last season's teams, prizes and prize pool. It reuses the Leagues page's search, sort choices (as `?sort=`) and
+styles. It is **deliberately unlisted** -- not in the nav, `sitemap.xml` or `robots.txt`, and marked `noindex` -- so
+don't add links to it. The Leagues page does not show these fields.
 
 Phase 3 (Contact Us) complete: `ContactUsForm` (plain-Ruby form object, legacy's `EmailMsg` with the same method
 names), `GoogleRecaptchaVerifier` (service object around the siteverify call; its HTTP is an injectable "poster" so
