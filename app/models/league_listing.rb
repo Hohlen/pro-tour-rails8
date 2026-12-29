@@ -1,6 +1,6 @@
 # One line of league_listings.txt, which is pipe-delimited (fantasy-golf-rails8's generate_leagues_list.rb writes it):
 #
-#   LEAGUE ID|League Name|2018|2018-01-04|2018-06-17|Pick 3 Classic|$25|http://www.League1.ProTourFantasyGolf.com
+#   LEAGUE ID|League Name|2018|2018-01-04|2018-06-17|Pick 3 Classic|$25|http://rgfgc.protourfantasygolf.com
 #   id        name        since start      end        format         fee  league site url
 #
 # followed by four more fields:
