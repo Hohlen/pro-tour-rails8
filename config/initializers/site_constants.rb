@@ -14,7 +14,7 @@ ADMIN_FULL_EMAIL_ADDRESS = "Fantasy Golf Commissioner <#{ADMIN_EMAIL}>"
 SYSTEM_FULL_EMAIL_ADDRESS = "PTFG System <System@email.ProTourFantasyGolf.com>"
 
 PAYPAL_ACCOUNT = ADMIN_EMAIL
-VENMO_ACCOUNT = "@ProTour"
+VENMO_ACCOUNT = "@ProTourFantasyGolf"
 
 FACEBOOK_URL = "https://www.facebook.com/Pro-Tour-Fantasy-Golf-271919306650/"
 TWITTER_URL = "https://twitter.com/ptfg"
